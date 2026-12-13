@@ -8763,36 +8763,87 @@
         }
       }
     },
-    "The clip's frame is saved. Allow Photos access to keep the clip itself.": {
+    "Share clip": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The clip's frame is saved. Allow Photos access to keep the clip itself."
+            "value": "Share clip"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’image du clip est enregistrée. Autorisez l’accès à Photos pour garder le clip."
+            "value": "Partager le clip"
           }
         }
       }
     },
-    "The clip could not be processed.": {
+    "The clip could not be saved to Photos. Share it now to keep it, for example with Save to Files.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The clip could not be processed."
+            "value": "The clip could not be saved to Photos. Share it now to keep it, for example with Save to Files."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le clip n’a pas pu être traité."
+            "value": "Le clip n’a pas pu être enregistré dans Photos. Partagez-le maintenant pour le garder, par exemple avec Enregistrer dans Fichiers."
+          }
+        }
+      }
+    },
+    "The clip could not be cropped to the frame, so the full camera image is saved to Photos.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The clip could not be cropped to the frame, so the full camera image is saved to Photos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le clip n’a pas pu être recadré selon le cadre, l’image complète de la caméra est donc enregistrée dans Photos."
+          }
+        }
+      }
+    },
+    "The clip is saved to Photos.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The clip is saved to Photos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le clip est enregistré dans Photos."
+          }
+        }
+      }
+    },
+    "Its frame could not be added to Scout.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its frame could not be added to Scout."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son image n’a pas pu être ajoutée au repérage."
           }
         }
       }

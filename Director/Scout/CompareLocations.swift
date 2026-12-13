@@ -22,7 +22,11 @@ struct CompareLocations: View {
                                         Text("Rating: \(l.rating) / 5").monospacedDigit()
                                         if let lat = l.latitude, let lon = l.longitude, let date = l.plannedShoot {
                                             let p = Astro.sun(date, latitude: lat, longitude: lon)
-                                            Text(date.formatted())
+                                            // The shoot time in the location's own zone, not this iPhone's.
+                                            let zone = TimeZone(identifier: l.timeZoneIdentifier) ?? .current
+                                            Text(
+                                                date.formatted(
+                                                    Date.FormatStyle(date: .numeric, time: .shortened, timeZone: zone)))
                                             Text("Sun elevation \(Int(p.elevation))°")
                                             Text("Sun azimuth \(Int(p.azimuth))°")
                                         }

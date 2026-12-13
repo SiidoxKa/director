@@ -354,7 +354,7 @@ struct SunView: View {
                 ).labelsHidden().environment(\.timeZone, zone)
                 Spacer(minLength: 0)
             }
-            LightTimeline(plan: plan, latitude: lat, longitude: lon, date: $date)
+            LightTimeline(plan: plan, latitude: lat, longitude: lon, date: $date, timeZone: zone)
             HStack {
                 ForEach([0, 6, 12, 18], id: \.self) { hour in
                     Text(verbatim: String(format: "%02d", hour)).font(.caption2).monospacedDigit()
@@ -378,7 +378,9 @@ struct SunView: View {
     private func eventsCard(plan: DayPlan) -> some View {
         FieldCard {
             DirectorCardHeader(title: "Today's light") {
-                Text("Solar noon \(plan.noon.formatted(date: .omitted, time: .shortened))").font(.caption)
+                Text(
+                    "Solar noon \(plan.noon.formatted(Date.FormatStyle(date: .omitted, time: .shortened, timeZone: zone)))"
+                ).font(.caption)
                     .foregroundStyle(theme.secondary)
             }
             VStack(spacing: 0) {
@@ -548,6 +550,7 @@ struct LightTimeline: View {
     let latitude: Double
     let longitude: Double
     @Binding var date: Date
+    var timeZone: TimeZone = .current
     private var span: TimeInterval { max(1, plan.end.timeIntervalSince(plan.start)) }
     private var fraction: Double { min(1, max(0, date.timeIntervalSince(plan.start) / span)) }
     var body: some View {
@@ -581,7 +584,7 @@ struct LightTimeline: View {
         .frame(height: 28)
         .accessibilityElement()
         .accessibilityLabel("Time scrubber")
-        .accessibilityValue(date.formatted(date: .omitted, time: .shortened))
+        .accessibilityValue(date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, timeZone: timeZone)))
         .accessibilityAdjustableAction { direction in
             let delta: TimeInterval = direction == .increment ? 900 : -900
             let next = date.addingTimeInterval(delta)

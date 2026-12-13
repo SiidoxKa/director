@@ -13,6 +13,9 @@ struct NewLocation: View {
     @State private var latitude = ""
     @State private var longitude = ""
     @State private var zone = TimeZone.current.identifier
+    // The coordinates `zone` was looked up for, so saving them needs no second lookup.
+    @State private var zoneFor: [Double]?
+    @State private var saving = false
     @State private var error: String?
     var body: some View {
         NavigationStack {
@@ -31,6 +34,7 @@ struct NewLocation: View {
                                 {
                                     address = result.0
                                     zone = result.1.identifier
+                                    zoneFor = [fix.coordinate.latitude, fix.coordinate.longitude]
                                 }
                             }
                         }
@@ -40,9 +44,10 @@ struct NewLocation: View {
                     Text("GPS coordinates save offline. Address lookup needs a connection.").font(.caption)
                 }.directorRows()
             }.directorList().navigationTitle("New location").toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.disabled(saving) }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") { save() }.disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    Button("Save") { Task { await save() } }
+                        .disabled(saving || name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                         .accessibilityIdentifier("save-location")
                 }
             }
@@ -56,6 +61,7 @@ struct NewLocation: View {
                         {
                             address = result.0
                             zone = result.1.identifier
+                            zoneFor = [fix.coordinate.latitude, fix.coordinate.longitude]
                         }
                     }
                 }
@@ -68,7 +74,8 @@ struct NewLocation: View {
             }
         }
     }
-    private func save() {
+    private func save() async {
+        guard !saving else { return }
         let lat = Double(latitude.replacingOccurrences(of: ",", with: "."))
         let lon = Double(longitude.replacingOccurrences(of: ",", with: "."))
         if !latitude.isEmpty || !longitude.isEmpty {
@@ -76,6 +83,15 @@ struct NewLocation: View {
                 error = String(localized: "Enter a valid latitude and longitude.")
                 return
             }
+        }
+        saving = true
+        defer { saving = false }
+        // Typed coordinates take the place's own time zone; offline or slow, the zone stays.
+        if let lat, let lon, zoneFor != [lat, lon],
+            let found = await PlaceLookup.timeZone(latitude: lat, longitude: lon, within: .seconds(3))
+        {
+            zone = found.identifier
+            zoneFor = [lat, lon]
         }
         do {
             _ = try ScoutRepository.addLocation(

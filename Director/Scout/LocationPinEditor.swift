@@ -9,6 +9,9 @@ struct LocationPinEditor: View {
     @State private var latitude = ""
     @State private var longitude = ""
     @State private var zone = TimeZone.current.identifier
+    // True once the user picks a zone: saving then keeps it instead of looking one up.
+    @State private var zonePicked = false
+    @State private var saving = false
     @State private var error: String?
     var body: some View {
         NavigationStack {
@@ -33,7 +36,15 @@ struct LocationPinEditor: View {
                             }
                         ).frame(height: 320)
                     }
-                    Picker("Time zone", selection: $zone) {
+                    Picker(
+                        "Time zone",
+                        selection: Binding(
+                            get: { zone },
+                            set: {
+                                zone = $0
+                                zonePicked = true
+                            })
+                    ) {
                         ForEach(TimeZone.knownTimeZoneIdentifiers, id: \.self) { Text(verbatim: $0).tag($0) }
                     }
                     Text(
@@ -41,8 +52,10 @@ struct LocationPinEditor: View {
                     ).font(.caption)
                 }.directorRows()
             }.directorList().navigationTitle("Edit GPS pin").toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Save") { Task { await save() } } }
+                ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() }.disabled(saving) }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { Task { await save() } }.disabled(saving)
+                }
             }
             .task {
                 latitude = location.latitude.map { String($0) } ?? ""
@@ -64,11 +77,21 @@ struct LocationPinEditor: View {
         }
     }
     private func save() async {
+        guard !saving else { return }
         guard let lat = Double(latitude.replacingOccurrences(of: ",", with: ".")),
             let lon = Double(longitude.replacingOccurrences(of: ",", with: ".")), abs(lat) <= 90, abs(lon) <= 180
         else {
             error = String(localized: "Enter a valid latitude and longitude.")
             return
+        }
+        saving = true
+        defer { saving = false }
+        // A new or moved pin takes the place's own time zone, unless one was picked here.
+        // Offline or slow, the zone stays as it is.
+        if !zonePicked, lat != location.latitude || lon != location.longitude,
+            let found = await PlaceLookup.timeZone(latitude: lat, longitude: lon, within: .seconds(3))
+        {
+            zone = found.identifier
         }
         location.latitude = lat
         location.longitude = lon

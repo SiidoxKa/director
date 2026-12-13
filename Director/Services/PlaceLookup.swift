@@ -51,6 +51,32 @@ struct FoundPlace: Identifiable {
             return try? await CLGeocoder().reverseGeocodeLocation(location).first?.timeZone
         }
     }
+    // The same lookup, given up after `limit` so a slow network cannot hold up a save:
+    // nil then, as offline. A late answer is ignored.
+    static func timeZone(latitude: Double, longitude: Double, within limit: Duration) async -> TimeZone? {
+        let answered = Answered()
+        return await withCheckedContinuation { continuation in
+            let lookup = Task {
+                let zone = await timeZone(latitude: latitude, longitude: longitude)
+                if answered.claim() { continuation.resume(returning: zone) }
+            }
+            Task {
+                try? await Task.sleep(for: limit)
+                if answered.claim() {
+                    lookup.cancel()
+                    continuation.resume(returning: nil)
+                }
+            }
+        }
+    }
+    // Lets exactly one of the lookup and the timer resume the continuation.
+    @MainActor private final class Answered {
+        private var done = false
+        func claim() -> Bool {
+            defer { done = true }
+            return !done
+        }
+    }
 }
 
 // Which clock Sun & Moon's times are in, with the offset actually used on the chosen

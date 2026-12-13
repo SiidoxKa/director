@@ -23,6 +23,7 @@ struct LocationDetail: View {
     @State private var imports: [PhotosPickerItem] = []
     @State private var importing = false
     @State private var frame: ScoutMedia?
+    @State private var shotSaveFailed = false
     var body: some View {
         Form {
             Section("Location") {
@@ -142,6 +143,8 @@ struct LocationDetail: View {
                             do {
                                 try context.save()
                                 LocalFiles.remove([path])
+                                // Never re-add a deleted memo whose save had not gone through yet.
+                                if audio.finished == path { audio.finished = nil }
                             } catch {
                                 context.rollback()
                                 self.error = error.localizedDescription
@@ -244,6 +247,15 @@ struct LocationDetail: View {
             } message: {
                 Text(error ?? audio.error ?? "")
             }
+            .onReceive(ShotStore.shared.$saveError.compactMap { $0 }.receive(on: DispatchQueue.main)) { _ in
+                ShotStore.shared.saveError = nil
+                shotSaveFailed = true
+            }
+            .alert("Could not save", isPresented: $shotSaveFailed) {
+                Button("OK") {}
+            } message: {
+                Text("The change was not saved. Check available storage and try again.")
+            }
     }
     private var zone: TimeZone { TimeZone(identifier: location.timeZoneIdentifier) ?? .current }
     private var digest: String {
@@ -262,13 +274,19 @@ struct LocationDetail: View {
         let n = location.phone.filter { $0.isNumber }
         return n.isEmpty ? nil : URL(string: "https://wa.me/\(n)")
     }
+    // Once the memo is saved the recorder forgets it, so leaving the screen cannot re-add a
+    // memo the user deleted since. A failed save keeps it pending; leaving retries it.
     private func persistMemo(_ path: String) {
-        guard !location.voiceMemos.contains(where: { $0.relativePath == path }) else { return }
-        let memo = VoiceMemo(relativePath: path, duration: audio.elapsed)
-        memo.recordedAt = Date().addingTimeInterval(-audio.elapsed)
-        memo.location = location
-        context.insert(memo)
-        save()
+        if !location.voiceMemos.contains(where: { $0.relativePath == path }) {
+            let memo = VoiceMemo(relativePath: path, duration: audio.elapsed)
+            memo.recordedAt = Date().addingTimeInterval(-audio.elapsed)
+            memo.location = location
+            context.insert(memo)
+        }
+        do {
+            try context.save()
+            if audio.finished == path { audio.finished = nil }
+        } catch { self.error = error.localizedDescription }
     }
     private func save() { do { try context.save() } catch { self.error = error.localizedDescription } }
     @ViewBuilder private var lightSection: some View {
@@ -323,9 +341,11 @@ struct LocationDetail: View {
                             Spacer()
                             Text(time, style: .time)
                         }
-                    }
+                    }.environment(\.timeZone, zone)
                 }
-                WeatherCard(latitude: lat, longitude: lon, date: date, imperial: store.profile?.unitsRaw == "imperial")
+                WeatherCard(
+                    latitude: lat, longitude: lon, date: date, imperial: store.profile?.unitsRaw == "imperial",
+                    timeZone: zone)
             } else {
                 Text("Add coordinates or drop a pin to see this location’s light plan.").font(.caption)
             }

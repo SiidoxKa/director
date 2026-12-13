@@ -14,18 +14,43 @@ struct Shot: Codable, Identifiable, Equatable, Sendable {
     var createdAt = Date()
 }
 
+// Missing keys fall back to defaults so shots saved by older versions still load.
+// In an extension, so the memberwise initializer stays available.
+extension Shot {
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+        title = try c.decodeIfPresent(String.self, forKey: .title) ?? ""
+        framing = try c.decodeIfPresent(String.self, forKey: .framing) ?? ""
+        notes = try c.decodeIfPresent(String.self, forKey: .notes) ?? ""
+        frameID = try c.decodeIfPresent(UUID.self, forKey: .frameID)
+        done = try c.decodeIfPresent(Bool.self, forKey: .done) ?? false
+        createdAt = try c.decodeIfPresent(Date.self, forKey: .createdAt) ?? Date()
+    }
+}
+
 @MainActor
 final class ShotStore: ObservableObject {
     static let shared = ShotStore()
     @Published private(set) var shots: [UUID: [Shot]] = [:]
+    // Set when a change could not be written; the location screen reports it.
+    @Published var saveError: String?
     private let url: URL?
+    // False while an existing file could not be read or set aside: it is never overwritten.
+    private var writable = true
 
     init(url: URL? = nil) {
         self.url = url ?? Self.defaultURL()
-        if let file = self.url, let data = try? Data(contentsOf: file),
-            let saved = try? JSONDecoder().decode([UUID: [Shot]].self, from: data)
-        {
-            shots = saved
+        guard let file = self.url, FileManager.default.fileExists(atPath: file.path) else { return }
+        guard let data = try? Data(contentsOf: file) else {
+            writable = false
+            return
+        }
+        do {
+            shots = try JSONDecoder().decode([UUID: [Shot]].self, from: data)
+        } catch {
+            // Undecodable: keep the file under another name before anything writes here.
+            writable = Self.setAside(file)
         }
     }
 
@@ -64,8 +89,22 @@ final class ShotStore: ObservableObject {
     }
 
     private func persist() {
-        guard let url, let data = try? JSONEncoder().encode(shots) else { return }
-        try? data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        guard let url else { return }
+        do {
+            guard writable else { throw CocoaError(.fileReadNoPermission) }
+            let data = try JSONEncoder().encode(shots)
+            try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+        } catch { saveError = error.localizedDescription }
+    }
+    // Moves an undecodable file to "<name>-unreadable-<UUID>.json" beside it. Returns false if
+    // it could not be moved, so the original stays untouched.
+    private static func setAside(_ file: URL) -> Bool {
+        let name = file.deletingPathExtension().lastPathComponent + "-unreadable-" + UUID().uuidString + ".json"
+        do {
+            try FileManager.default.moveItem(
+                at: file, to: file.deletingLastPathComponent().appendingPathComponent(name))
+            return true
+        } catch { return false }
     }
     private static func defaultURL() -> URL? {
         #if DEBUG

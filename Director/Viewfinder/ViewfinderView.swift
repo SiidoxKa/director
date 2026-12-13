@@ -51,6 +51,8 @@ struct ViewfinderView: View {
     @State private var showLibrary = false
     @State private var captured: ScoutMedia?
     @State private var error: String?
+    @State private var clipNotice: ClipNotice?
+    @State private var sharingClip: ShareFile?
     @State private var savedCount = 0
     @State private var cinema = true
     var body: some View {
@@ -73,6 +75,20 @@ struct ViewfinderView: View {
             } message: {
                 Text(error ?? "")
             }
+            .alert(
+                "Video clip", isPresented: Binding(get: { clipNotice != nil }, set: { if !$0 { clipNotice = nil } }),
+                presenting: clipNotice
+            ) { notice in
+                if let url = notice.unsaved {
+                    Button("Share clip") { sharingClip = ShareFile(url: url) }
+                    Button("Cancel", role: .cancel) {}
+                } else {
+                    Button("OK") {}
+                }
+            } message: {
+                Text($0.message)
+            }
+            .sheet(item: $sharingClip) { ShareSheet(url: $0.url) }
             .sheet(item: $captured) { FrameReview(media: $0, openPro: openPro).directorAppearance() }
             .sheet(isPresented: $showLibrary) {
                 NavigationStack { FrameLibrary(openPro: openPro) }.directorAppearance()
@@ -371,7 +387,9 @@ struct ViewfinderView: View {
     }
     // Framing controls freeze while a frame is processed or a clip is recording.
     private var locked: Bool { busy || recordingStart != nil }
-    private var presenting: Bool { options || framingHelp || showLibrary || captured != nil || importingLUT }
+    private var presenting: Bool {
+        options || framingHelp || showLibrary || captured != nil || importingLUT || sharingClip != nil
+    }
     private var defaultsKey: String {
         "\(store.profile?.defaultCameraID ?? "")|\(store.profile?.defaultAspectID ?? "")"
     }
@@ -512,29 +530,59 @@ struct ViewfinderView: View {
             busy = true
             Task {
                 defer { busy = false }
-                do {
-                    let cropped = try await VideoCrop.export(url, aspect: info.aspect, cropScale: cropScale)
-                    defer { try? FileManager.default.removeItem(at: cropped) }
-                    try? FileManager.default.removeItem(at: url)
-                    let poster = try await VideoCrop.poster(cropped)
-                    let savedToPhotos = await Self.saveClip(cropped)
-                    guard
-                        let frame = FrameCapture.render(
-                            poster, info: info, watermark: watermarked, cropScale: 1, expectPortrait: portrait)
-                    else { throw CocoaError(.fileReadCorruptFile) }
-                    _ = try ScoutRepository.save(frame, location: location, context: context)
+                // If the crop fails, the uncropped recording is the clip to keep.
+                let cropped = try? await VideoCrop.export(url, aspect: info.aspect, cropScale: cropScale)
+                let clip = cropped ?? url
+                // The clip goes to Photos before any frame work, so a frame failure cannot lose it.
+                // No clip file is removed unless Photos confirmed the save.
+                let savedToPhotos = await Self.saveClip(clip)
+                // The Scout record keeps the first frame, cropped like a still when the clip is not.
+                var frameSaved = false
+                if let poster = try? await VideoCrop.poster(clip),
+                    let frame = FrameCapture.render(
+                        poster, info: info, watermark: watermarked, cropScale: cropped == nil ? cropScale : 1,
+                        expectPortrait: portrait),
+                    (try? ScoutRepository.save(frame, location: location, context: context)) != nil
+                {
+                    frameSaved = true
                     savedCount += 1
+                }
+                if savedToPhotos {
+                    try? FileManager.default.removeItem(at: clip)
+                    if cropped != nil { try? FileManager.default.removeItem(at: url) }
+                }
+                var lines: [String] = []
+                if !savedToPhotos {
+                    lines.append(
+                        String(
+                            localized:
+                                "The clip could not be saved to Photos. Share it now to keep it, for example with Save to Files."
+                        ))
+                } else if cropped == nil {
+                    lines.append(
+                        String(
+                            localized:
+                                "The clip could not be cropped to the frame, so the full camera image is saved to Photos."
+                        ))
+                } else if !frameSaved {
+                    lines.append(String(localized: "The clip is saved to Photos."))
+                }
+                if !frameSaved { lines.append(String(localized: "Its frame could not be added to Scout.")) }
+                if lines.isEmpty {
                     Haptics.success()
-                    if !savedToPhotos {
-                        error = String(localized: "The clip's frame is saved. Allow Photos access to keep the clip itself.")
-                    }
-                } catch {
+                } else {
                     Haptics.error()
-                    self.error = String(localized: "The clip could not be processed.")
+                    clipNotice = ClipNotice(
+                        message: lines.joined(separator: " "), unsaved: savedToPhotos ? nil : clip)
                 }
             }
         }
         recordingStart = Date()
+    }
+    // A clip problem to report; `unsaved` is a clip file Photos did not take, offered to share.
+    private struct ClipNotice {
+        let message: String
+        let unsaved: URL?
     }
     private static func saveClip(_ url: URL) async -> Bool {
         let status = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
