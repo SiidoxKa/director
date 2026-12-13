@@ -56,14 +56,13 @@ Director was made by a film director as a working tool for the field: to frame a
 
 ## Screenshots
 
-Screenshots will be added in [`docs/screenshots`](docs/screenshots).
+<p>
+  <img src="docs/screenshots/home.png" width="250" alt="Home: countdown to golden hour and camera setup">
+  <img src="docs/screenshots/sun-and-moon.png" width="250" alt="Sun &amp; Moon: today's light and time scrubber">
+  <img src="docs/screenshots/scout.png" width="250" alt="Scout: map and list of locations">
+</p>
 
-<!--
-![Home](docs/screenshots/home.png)
-![Viewfinder](docs/screenshots/viewfinder.png)
-![Sun & Moon](docs/screenshots/sun-and-moon.png)
-![Scout](docs/screenshots/scout.png)
--->
+Taken in the iOS Simulator on the free plan, with sample locations. The Viewfinder needs a real camera, so it is not shown.
 
 ## Install and run
 
