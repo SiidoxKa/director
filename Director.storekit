@@ -1,0 +1,111 @@
+{
+  "identifier": "ababe7ef-decc-409c-9781-07d3e546a129",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "99.99",
+      "familyShareable": false,
+      "internalID": "2000000002",
+      "localizations": [
+        {
+          "description": "All Director Pro tools, one purchase",
+          "displayName": "Director Pro Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "Tous les outils, un seul achat",
+          "displayName": "Director Pro \u00e0 vie",
+          "locale": "fr_FR"
+        }
+      ],
+      "productID": "pro.lifetime",
+      "referenceName": "Director Pro Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "",
+    "_developerTeamID": "",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "7a330ae1-74e7-4479-b670-badfd92f5197",
+      "localizations": [
+        {
+          "description": "The complete scouting toolkit",
+          "displayName": "Director Pro",
+          "locale": "en_US"
+        }
+      ],
+      "name": "Director Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "5.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "2000000000",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "All Director Pro tools",
+              "displayName": "Director Pro Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "Tous les outils Director Pro",
+              "displayName": "Director Pro Mensuel",
+              "locale": "fr_FR"
+            }
+          ],
+          "productID": "pro.monthly",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Director Pro Monthly",
+          "subscriptionGroupID": "7a330ae1-74e7-4479-b670-badfd92f5197",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "39.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "2000000001",
+          "introductoryOffer": {
+            "internalID": "7881229f-92b6-4995-927e-e44132aae90e",
+            "numberOfPeriods": 1,
+            "paymentMode": "free",
+            "subscriptionPeriod": "P1W",
+            "displayPrice": "0"
+          },
+          "localizations": [
+            {
+              "description": "All Director Pro tools",
+              "displayName": "Director Pro Yearly",
+              "locale": "en_US"
+            },
+            {
+              "description": "Tous les outils Director Pro",
+              "displayName": "Director Pro Annuel",
+              "locale": "fr_FR"
+            }
+          ],
+          "productID": "pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Director Pro Yearly",
+          "subscriptionGroupID": "7a330ae1-74e7-4479-b670-badfd92f5197",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

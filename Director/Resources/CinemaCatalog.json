@@ -1,0 +1,601 @@
+{
+  "cameras": [
+    {
+      "id": "arri-alexa-35",
+      "name": "ARRI ALEXA 35",
+      "sensorWidth": 27.99,
+      "sensorHeight": 19.22,
+      "source": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
+      "sourceNote": "Active recording area for the listed mode, manufacturer specification.",
+      "modes": [
+        {
+          "id": "4608x3164",
+          "width": 27.99,
+          "height": 19.22,
+          "pixelsWide": 4608,
+          "pixelsHigh": 3164
+        },
+        {
+          "id": "4.6K 16:9",
+          "width": 27.99,
+          "height": 15.744375,
+          "pixelsWide": 4608,
+          "pixelsHigh": 2592
+        }
+      ]
+    },
+    {
+      "id": "arri-mini-lf",
+      "name": "ARRI ALEXA Mini LF",
+      "sensorWidth": 36.7,
+      "sensorHeight": 25.54,
+      "source": "https://www.arri.com/en/learn/camera-systems/frequently-asked-questions/alexa-mini-lf-faq",
+      "sourceNote": "Active recording area for the listed mode, manufacturer specification.",
+      "modes": [
+        {
+          "id": "4448x3096",
+          "width": 36.7,
+          "height": 25.54,
+          "pixelsWide": 4448,
+          "pixelsHigh": 3096
+        }
+      ]
+    },
+    {
+      "id": "arri-mini",
+      "name": "ARRI ALEXA Mini",
+      "sensorWidth": 28.25,
+      "sensorHeight": 18.17,
+      "source": "https://www.arri.com/en/camera-systems/cameras/alexa-mini",
+      "sourceNote": "Active recording area for the listed mode, manufacturer specification.",
+      "modes": [
+        {
+          "id": "3424x2202",
+          "width": 28.25,
+          "height": 18.17,
+          "pixelsWide": 3424,
+          "pixelsHigh": 2202
+        }
+      ]
+    },
+    {
+      "id": "red-vraptor",
+      "name": "RED V-RAPTOR 8K VV",
+      "sensorWidth": 40.96,
+      "sensorHeight": 21.6,
+      "source": "https://docs.red.com/955-0199/955-0199_V1.2_Rev_A_RED_PS_V-RAPTOR_Operation_Guide/Content/C_TechSpecs/Specs_V-RAPTOR.htm",
+      "sourceNote": "Active recording area for the listed mode, manufacturer specification.",
+      "modes": [
+        {
+          "id": "8192x4320",
+          "width": 40.96,
+          "height": 21.6,
+          "pixelsWide": 8192,
+          "pixelsHigh": 4320
+        }
+      ]
+    },
+    {
+      "id": "red-komodo",
+      "name": "RED KOMODO 6K",
+      "sensorWidth": 27.03,
+      "sensorHeight": 14.26,
+      "source": "https://docs.red.com/955-0190_v1.4/955-0190_v1.4.1_REV-1.1_RED_PS_KOMODO_Operation_Guide/Content/A_TechSpecs/Specs_KOMODO_6K.htm",
+      "sourceNote": "Active recording area for the listed mode, manufacturer specification.",
+      "modes": [
+        {
+          "id": "6144x3240",
+          "width": 27.03,
+          "height": 14.26,
+          "pixelsWide": 6144,
+          "pixelsHigh": 3240
+        }
+      ]
+    },
+    {
+      "id": "sony-venice-2",
+      "name": "Sony VENICE 2 (8.6K)",
+      "sensorWidth": 35.9,
+      "sensorHeight": 24,
+      "source": "https://pro.sony/en_FI/products/digital-cinema-cameras/venice2",
+      "sourceNote": "8.6K 3:2 active area, 8K sensor block; not the optional 6K or RIALTO sensor block.",
+      "modes": [
+        {
+          "id": "8640x5760",
+          "width": 35.9,
+          "height": 24,
+          "pixelsWide": 8640,
+          "pixelsHigh": 5760
+        }
+      ]
+    },
+    {
+      "id": "sony-fx6",
+      "name": "Sony FX6",
+      "sensorWidth": 35.6,
+      "sensorHeight": 23.8,
+      "source": "https://pro.sony/en_GB/products/handheld-camcorders/ilme-fx6",
+      "sourceNote": "Sony specifies full frame but does not publish exact active dimensions on the linked page. The 35.6 mm recording width is nominal; DCI 4K height is derived from its aspect ratio. Verify critical framing against your camera or enter measured dimensions in Custom camera.",
+      "modes": [
+        {
+          "id": "4096x2160",
+          "width": 35.6,
+          "height": 18.7734375,
+          "pixelsWide": 4096,
+          "pixelsHigh": 2160
+        }
+      ],
+      "nominalDimensions": true
+    },
+    {
+      "id": "sony-fx3",
+      "name": "Sony FX3",
+      "sensorWidth": 35.6,
+      "sensorHeight": 23.8,
+      "source": "https://helpguide.sony.net/ilc/2035/v1/en/contents/TP1000285252.html",
+      "sourceNote": "Full sensor is 35.6 × 23.8 mm. UHD video uses full width and 16:9 height; high-frame-rate crops are not represented.",
+      "modes": [
+        {
+          "id": "3840x2160",
+          "width": 35.6,
+          "height": 20.025,
+          "pixelsWide": 3840,
+          "pixelsHigh": 2160
+        }
+      ]
+    },
+    {
+      "id": "canon-c70",
+      "name": "Canon EOS C70",
+      "sensorWidth": 26.2,
+      "sensorHeight": 13.8,
+      "source": "https://www.usa.canon.com/support/p/eos-c70",
+      "sourceNote": "Active recording area for the listed mode, manufacturer specification.",
+      "modes": [
+        {
+          "id": "4096x2160",
+          "width": 26.2,
+          "height": 13.8,
+          "pixelsWide": 4096,
+          "pixelsHigh": 2160
+        }
+      ]
+    },
+    {
+      "id": "canon-c300iii",
+      "name": "Canon EOS C300 Mark III",
+      "sensorWidth": 26.2,
+      "sensorHeight": 13.8,
+      "source": "https://www.usa.canon.com/support/p/eos-c300-mark-iii",
+      "sourceNote": "Active recording area for the listed mode, manufacturer specification.",
+      "modes": [
+        {
+          "id": "4096x2160",
+          "width": 26.2,
+          "height": 13.8,
+          "pixelsWide": 4096,
+          "pixelsHigh": 2160
+        }
+      ]
+    },
+    {
+      "id": "bm-pocket6k",
+      "name": "Blackmagic Pocket Cinema Camera 6K",
+      "sensorWidth": 23.1,
+      "sensorHeight": 12.99,
+      "source": "https://documents.blackmagicdesign.com/UserManuals/BlackmagicPocketCinemaCameraManual.pdf",
+      "sourceNote": "Original Super 35 6K model; not the full-frame Cinema Camera 6K.",
+      "modes": [
+        {
+          "id": "6144x3456",
+          "width": 23.1,
+          "height": 12.99,
+          "pixelsWide": 6144,
+          "pixelsHigh": 3456
+        }
+      ]
+    },
+    {
+      "id": "bm-ursa-cine",
+      "name": "Blackmagic URSA Cine 12K LF",
+      "sensorWidth": 35.64,
+      "sensorHeight": 23.32,
+      "source": "https://www.blackmagicdesign.com/products/blackmagicursacine/techspecs",
+      "sourceNote": "12K LF model, full 12288 × 8040 active area; not URSA Cine 17K 65.",
+      "modes": [
+        {
+          "id": "12288x8040",
+          "width": 35.64,
+          "height": 23.32,
+          "pixelsWide": 12288,
+          "pixelsHigh": 8040
+        }
+      ]
+    }
+  ],
+  "lensSets": [
+    {
+      "id": "spherical-primes",
+      "name": "Spherical primes",
+      "focalLengths": [
+        14,
+        18,
+        21,
+        24,
+        28,
+        32,
+        35,
+        40,
+        50,
+        65,
+        75,
+        85,
+        100,
+        135
+      ],
+      "isZoom": false
+    },
+    {
+      "id": "spherical-zoom",
+      "name": "Spherical zoom",
+      "focalLengths": [
+        16,
+        24,
+        35,
+        50,
+        70,
+        100,
+        135,
+        200
+      ],
+      "isZoom": true
+    },
+    {
+      "id": "anamorphic",
+      "name": "Anamorphic primes",
+      "focalLengths": [
+        25,
+        32,
+        40,
+        50,
+        65,
+        75,
+        100
+      ],
+      "isZoom": false
+    },
+    {
+      "id": "arri-signature-prime",
+      "brand": "ARRI",
+      "name": "ARRI Signature Prime",
+      "focalLengths": [
+        12,
+        15,
+        18,
+        21,
+        25,
+        29,
+        35,
+        40,
+        47,
+        58,
+        75,
+        95,
+        125,
+        150,
+        200,
+        280
+      ],
+      "isZoom": false,
+      "squeeze": 1.0,
+      "source": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes"
+    },
+    {
+      "id": "arri-signature-zoom-16-32",
+      "brand": "ARRI",
+      "name": "ARRI Signature Zoom 16–32",
+      "focalLengths": [
+        16,
+        18,
+        21,
+        24,
+        28,
+        32
+      ],
+      "isZoom": true,
+      "squeeze": 1.0,
+      "source": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-zooms"
+    },
+    {
+      "id": "arri-signature-zoom-24-75",
+      "brand": "ARRI",
+      "name": "ARRI Signature Zoom 24–75",
+      "focalLengths": [
+        24,
+        28,
+        35,
+        40,
+        50,
+        60,
+        75
+      ],
+      "isZoom": true,
+      "squeeze": 1.0,
+      "source": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-zooms"
+    },
+    {
+      "id": "arri-signature-zoom-45-135",
+      "brand": "ARRI",
+      "name": "ARRI Signature Zoom 45–135",
+      "focalLengths": [
+        45,
+        50,
+        65,
+        75,
+        85,
+        100,
+        135
+      ],
+      "isZoom": true,
+      "squeeze": 1.0,
+      "source": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-zooms"
+    },
+    {
+      "id": "arri-signature-zoom-65-300",
+      "brand": "ARRI",
+      "name": "ARRI Signature Zoom 65–300",
+      "focalLengths": [
+        65,
+        75,
+        85,
+        100,
+        135,
+        150,
+        200,
+        250,
+        300
+      ],
+      "isZoom": true,
+      "squeeze": 1.0,
+      "source": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-zooms"
+    },
+    {
+      "id": "arri-master-anamorphic",
+      "brand": "ARRI",
+      "name": "ARRI Master Anamorphic 2×",
+      "focalLengths": [
+        28,
+        35,
+        40,
+        50,
+        60,
+        75,
+        100,
+        135,
+        180
+      ],
+      "isZoom": false,
+      "squeeze": 2.0,
+      "source": "https://www.arri.com/en/cine-lenses/arri-zeiss-fujinon-lenses/master-anamorphics/arri-master-anamorphic-technical-data"
+    },
+    {
+      "id": "zeiss-supreme-prime",
+      "brand": "ZEISS",
+      "name": "ZEISS Supreme Prime",
+      "focalLengths": [
+        15,
+        18,
+        21,
+        25,
+        29,
+        35,
+        40,
+        50,
+        65,
+        85,
+        100,
+        135,
+        150,
+        200
+      ],
+      "isZoom": false,
+      "squeeze": 1.0,
+      "source": "https://www.zeiss.com/photonics-and-optics/en/cinematography/lenses/supreme-prime-lenses.html"
+    },
+    {
+      "id": "zeiss-cp3",
+      "brand": "ZEISS",
+      "name": "ZEISS Compact Prime CP.3",
+      "focalLengths": [
+        15,
+        18,
+        21,
+        25,
+        28,
+        35,
+        50,
+        85,
+        100,
+        135
+      ],
+      "isZoom": false,
+      "squeeze": 1.0,
+      "source": "https://www.zeiss.com/photonics-and-optics/en/cinematography/lenses/compact-prime-cp-3-lenses.html"
+    },
+    {
+      "id": "cooke-s4i",
+      "brand": "Cooke",
+      "name": "Cooke S4/i",
+      "focalLengths": [
+        12,
+        14,
+        16,
+        18,
+        21,
+        25,
+        27,
+        32,
+        35,
+        40,
+        50,
+        65,
+        75,
+        100,
+        135,
+        150,
+        180,
+        300
+      ],
+      "isZoom": false,
+      "squeeze": 1.0,
+      "source": "https://cookeoptics.com/?p=2648"
+    },
+    {
+      "id": "cooke-s7i",
+      "brand": "Cooke",
+      "name": "Cooke S7/i FF",
+      "focalLengths": [
+        16,
+        18,
+        21,
+        25,
+        27,
+        32,
+        40,
+        50,
+        65,
+        75,
+        100,
+        135,
+        180,
+        300
+      ],
+      "isZoom": false,
+      "squeeze": 1.0,
+      "source": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_S7i_Specification_030623.pdf"
+    },
+    {
+      "id": "cooke-anamorphic-ff",
+      "brand": "Cooke",
+      "name": "Cooke Anamorphic/i FF 1.8×",
+      "focalLengths": [
+        32,
+        40,
+        50,
+        75,
+        85,
+        100,
+        135,
+        180
+      ],
+      "isZoom": false,
+      "squeeze": 1.8,
+      "source": "https://cookeoptics.com/wp-content/uploads/2022/10/COOKE_Anamorphic-i-Full-Frame_Specification_030623.pdf"
+    },
+    {
+      "id": "leitz-summilux-c",
+      "brand": "Leitz",
+      "name": "Leitz Summilux-C",
+      "focalLengths": [
+        16,
+        18,
+        21,
+        25,
+        29,
+        35,
+        40,
+        50,
+        65,
+        75,
+        100,
+        135
+      ],
+      "isZoom": false,
+      "squeeze": 1.0,
+      "source": "https://www.leitz-cine.com/product/summilux-c"
+    },
+    {
+      "id": "sigma-ff-high-speed",
+      "brand": "Sigma",
+      "name": "Sigma Cine FF High Speed",
+      "focalLengths": [
+        14,
+        20,
+        24,
+        28,
+        35,
+        40,
+        50,
+        65,
+        85,
+        105,
+        135
+      ],
+      "isZoom": false,
+      "squeeze": 1.0,
+      "source": "https://www.sigma-global.com/en/cine-lenses/"
+    },
+    {
+      "id": "canon-sumire",
+      "brand": "Canon",
+      "name": "Canon Sumire Prime",
+      "focalLengths": [
+        14,
+        20,
+        24,
+        35,
+        50,
+        85,
+        135
+      ],
+      "isZoom": false,
+      "squeeze": 1.0,
+      "source": "https://www.canon-europe.com/lenses/sumire-prime-series/specifications/"
+    },
+    {
+      "id": "atlas-orion",
+      "brand": "Atlas",
+      "name": "Atlas Orion 2×",
+      "focalLengths": [
+        18,
+        21,
+        25,
+        28,
+        32,
+        40,
+        50,
+        65,
+        80,
+        100,
+        135,
+        200
+      ],
+      "isZoom": false,
+      "squeeze": 2.0,
+      "source": "https://atlaslensco.com/products/orion-series-anamorphic-lenses"
+    },
+    {
+      "id": "dzofilm-vespid",
+      "brand": "DZOFilm",
+      "name": "DZOFilm Vespid Prime",
+      "focalLengths": [
+        12,
+        16,
+        21,
+        25,
+        35,
+        40,
+        50,
+        75,
+        90,
+        100,
+        125
+      ],
+      "isZoom": false,
+      "squeeze": 1.0,
+      "source": "https://dzofilm.com/en/lens/prime/vespid-prime"
+    }
+  ],
+  "verifiedOn": "2026-10-21",
+  "lensesVerifiedOn": "2026-10-24"
+}

@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Xcode user data
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Build output
+build/
+DerivedData/
+.build/
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# Signing material: never commit these
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.cer
+*.p8
+*.key
+
+# Local secrets
+.env
+.env.*

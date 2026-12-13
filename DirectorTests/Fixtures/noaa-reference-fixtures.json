@@ -1,0 +1,53 @@
+{
+  "source": "https://gml.noaa.gov/grad/solcalc/main.js",
+  "note": "Geometric elevation taken before NOAA refraction correction. No NOAA code is shipped in the app.",
+  "fixtures": [
+    {
+      "date": "2003-10-17T19:30:30Z",
+      "latitude": 39.742476,
+      "longitude": -105.1786,
+      "azimuth": 194.34258286147949,
+      "elevation": 39.891362142878535,
+      "geometricElevation": 39.87207442406391
+    },
+    {
+      "date": "2024-06-21T12:00:00Z",
+      "latitude": 51.4779,
+      "longitude": 0,
+      "azimuth": 179.06085143684265,
+      "elevation": 61.96547550418022,
+      "geometricElevation": 61.95688165723398
+    },
+    {
+      "date": "2024-12-21T04:00:00Z",
+      "latitude": -33.8688,
+      "longitude": 151.2093,
+      "azimuth": 282.28523504728696,
+      "elevation": 60.47143475728872,
+      "geometricElevation": 60.46229332347547
+    },
+    {
+      "date": "2024-03-20T12:00:00Z",
+      "latitude": 0,
+      "longitude": 0,
+      "azimuth": 85.38734163850235,
+      "elevation": 88.17140621616883,
+      "geometricElevation": 88.17140621616883
+    },
+    {
+      "date": "2024-10-01T14:00:00Z",
+      "latitude": 31.6295,
+      "longitude": -7.9811,
+      "azimuth": 218.24694211852085,
+      "elevation": 47.763379674595704,
+      "geometricElevation": 47.748734048957445
+    }
+  ],
+  "solarTransit": {
+    "localDay": "2024-06-21",
+    "timeZone": "UTC",
+    "longitude": 0,
+    "utc": "2024-06-21T12:01:55.508Z",
+    "method": "Independent iterative root of true solar time 720 minutes, calling NOAA main.js calcEquationOfTime at each estimated transit instant."
+  }
+}
